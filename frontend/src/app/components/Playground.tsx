@@ -5,7 +5,7 @@ import { Section, Reveal } from "./Shared";
 
 const TABLE = [
   { project: "Client Booking App", stack: "React", status: "deployed", year: 2025 },
-  { project: "Inventory Tracker", stack: "MySQL", status: "in progress", year: 2026 },
+  { project: "StockFlow", stack: "PostgreSQL", status: "deployed", year: 2026 },
   { project: "Personal Blog", stack: "SQLite", status: "deployed", year: 2024 },
   { project: "AWS Cost Dashboard", stack: "EC2", status: "planned", year: 2026 },
   { project: "Order Pipeline", stack: "PostgreSQL", status: "deployed", year: 2025 },
