@@ -1,7 +1,11 @@
+import { person } from "@/content";
+
 export function Footer() {
   return (
-    <footer className="py-9 text-center font-mono text-[12.5px] text-muted-foreground">
-      © {new Date().getFullYear()} Ayo Akindele — built from schema up.
+    <footer className="border-t border-border">
+      <p className="mx-auto max-w-6xl px-5 py-8 text-muted sm:px-8">
+        {person.name}, {person.location}
+      </p>
     </footer>
   );
 }
