@@ -1,15 +1,5 @@
-/* Styles for the dark theme. */
-@custom-variant dark {
-  &:where([data-theme='dark'], [data-theme='dark'] *) {
-    @slot;
-  }
-  /* Without JavaScript there is no data-theme, so use the system setting. */
-  @media (prefers-color-scheme: dark) {
-    &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
-      @slot;
-    }
-  }
-}
+/* Styles for the dark theme, which is the default (data-theme in index.html). */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 /* Design tokens, with the light theme's values. */
 @theme {
