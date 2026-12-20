@@ -197,7 +197,7 @@ export const experience: Experience[] = [
   },
   {
     title: "Earlier communications, design and journalism roles",
-    organisation: "WHET Media, Colvi, Studio24, Transsion, AVIAN Media, Anambra Broadcasting Service and Silverbird",
+    organisation: "WHET Media, Colvi (for Kodak Moments and Studio24), Transsion, AVIAN Media, Anambra Broadcasting Service and Silverbird",
     start: 2013,
     end: 2024,
     kind: "work",
