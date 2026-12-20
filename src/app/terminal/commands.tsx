@@ -55,6 +55,12 @@ function ProjectCard({ project }: { project: Project }) {
       <p className="text-muted">{statusText(project)}</p>
       <p>{project.summary}</p>
       <p className="text-muted">{project.tech.join(" · ")}</p>
+      {project.demo && (
+        <p>
+          Demo login: <span className="select-all">{project.demo.email}</span> /{" "}
+          <span className="select-all">{project.demo.password}</span>
+        </p>
+      )}
       {links.length > 0 && (
         <p className="flex flex-wrap gap-x-6">
           {links.map((l) => (

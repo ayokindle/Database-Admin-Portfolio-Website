@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { projects, statusText, usable, type Project } from "@/content";
+import { DemoLogin } from "./DemoLogin";
 import { ExternalLink, Section, Tags } from "./ui";
 
 function Status({ project }: { project: Project }) {
@@ -103,6 +104,7 @@ function ProjectRow({ project }: { project: Project }) {
             ))}
           </div>
         )}
+        {project.demo && <DemoLogin demo={project.demo} />}
       </div>
     </article>
   );

@@ -17,6 +17,8 @@ export type Project = {
   links: Link[];
   /** Preview in public/projects, saved as <name>-800.webp and <name>-1440.webp. Without one, a text cover is drawn. */
   image?: { name: string; alt: string };
+  /** A public login that visitors can use. Never put a private account here: this is shown on the page. */
+  demo?: { email: string; password: string; note: string };
   /** Set to true to leave the project out of the page, the terminal and the SQL tables. */
   hidden?: boolean;
 };
@@ -91,6 +93,11 @@ const allProjects: Project[] = [
       { label: "Live app", href: "https://stockflows.top" },
       { label: "Demo & code", href: "https://github.com/ayokindle/stockflow-demo" },
     ],
+    demo: {
+      email: "demo@stockflows.top",
+      password: "Test12User34==",
+      note: "Everyone shares this manager account, so please don't enter real personal details.",
+    },
     image: { name: "stockflow", alt: "StockFlow dashboard showing stock value, categories and warehouses" },
   },
   {
