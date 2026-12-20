@@ -7,7 +7,7 @@ export function About() {
     <Section id="about" number="01" title="About">
       <div className="grid items-start gap-10 lg:grid-cols-[1fr_22rem] lg:gap-20">
         <div>
-          <p className="reveal max-w-[32ch] font-display text-[clamp(1.75rem,3.3vw,3rem)] leading-[1.15] md:max-w-[38ch]">
+          <p className="reveal max-w-[32ch] text-lead font-medium leading-[1.25] tracking-[-0.015em] md:max-w-[38ch]">
             {lead}
           </p>
           <div className="mt-10 grid gap-6 text-lg leading-relaxed text-muted md:mt-14 md:grid-cols-2 md:gap-12">

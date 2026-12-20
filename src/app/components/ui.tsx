@@ -22,7 +22,7 @@ export function Section({
       <div className="mx-auto max-w-[84rem] px-5 sm:px-8">
         <h2
           id={`${id}-title`}
-          className="mb-12 flex items-center gap-5 font-mono text-sm text-foreground md:mb-20"
+          className="mb-12 flex items-center gap-5 text-sm text-foreground md:mb-20"
         >
           <span>
             <span className="text-accent">{number}</span> <span className="text-muted">/</span> {title}
@@ -39,7 +39,7 @@ export function Tags({ items, label }: { items: string[]; label: string }) {
   return (
     <ul aria-label={label} className="flex flex-wrap gap-2">
       {items.map((item) => (
-        <li key={item} className="rounded border border-border px-2.5 py-1 font-mono text-[0.8125rem] text-muted">
+        <li key={item} className="rounded border border-border px-2.5 py-1 text-[0.8125rem] text-muted">
           {item}
         </li>
       ))}

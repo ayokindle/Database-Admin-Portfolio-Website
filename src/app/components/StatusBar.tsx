@@ -22,7 +22,7 @@ function useLondonTime() {
 export function StatusBar() {
   const time = useLondonTime();
   return (
-    <div className="border-b border-border font-mono text-[0.8125rem] text-muted">
+    <div className="border-b border-border text-[0.8125rem] text-muted">
       <div className="mx-auto flex max-w-[84rem] flex-wrap items-center gap-x-8 gap-y-1 px-5 py-3 sm:px-8">
         <span>{person.location}</span>
         <span className="tabular-nums">

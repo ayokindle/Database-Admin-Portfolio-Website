@@ -4,8 +4,8 @@ import { HeroTerminal } from "./HeroTerminal";
 import { magnetic } from "./magnetic";
 import { StatusBar } from "./StatusBar";
 
-/** Words in the headline to set in italics. */
-const EMPHASIS = /\b(cloud|secure)\b/;
+/** Words in the headline to colour. */
+const COLOURED: Record<string, string> = { cloud: "text-accent", secure: "text-accent-2-text" };
 
 const delay = (seconds: number) => ({ "--delay": `${seconds}s` }) as CSSProperties;
 
@@ -20,11 +20,19 @@ export function Hero() {
         <div>
           <h1
             id="headline"
-            className="rise text-[clamp(3.4rem,7.6vw,7.75rem)] leading-none tracking-[-0.025em]"
+            className="rise text-hero font-bold leading-none tracking-[-0.025em] dark:leading-[1.08] dark:tracking-[-0.05em]"
           >
             {person.headline
-              .split(EMPHASIS)
-              .map((part, i) => (i % 2 ? <em key={i}>{part}</em> : part))}
+              .split(/\b(cloud|secure)\b/)
+              .map((part, i) =>
+                i % 2 ? (
+                  <span key={i} className={COLOURED[part]}>
+                    {part}
+                  </span>
+                ) : (
+                  part
+                ),
+              )}
           </h1>
           <p
             className="rise mt-8 max-w-[54ch] text-lg leading-relaxed text-muted md:mt-10"

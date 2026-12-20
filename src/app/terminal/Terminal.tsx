@@ -160,7 +160,10 @@ export function Terminal() {
         ];
 
   return (
-    <div className="overflow-hidden rounded-xl border border-accent/30 bg-surface shadow-[0_0_6rem_-1rem_rgb(201_242_75/0.22)]">
+    <div
+      data-theme="dark"
+      className="overflow-hidden rounded-xl border border-accent/30 bg-surface text-foreground shadow-[0_0_6rem_-1rem_rgb(43_255_136/0.22)]"
+    >
       <WindowBar />
       <div
         ref={log}
@@ -212,7 +215,7 @@ export function Terminal() {
             enterKeyHint="go"
             className="min-w-0 flex-1 bg-transparent py-4 text-base outline-none placeholder:text-muted"
           />
-          <button type="submit" className="rounded-md px-2 py-1 font-sans font-semibold text-accent hover:text-foreground">
+          <button type="submit" className="rounded-md px-2 py-1 font-semibold text-accent hover:text-foreground">
             Run
           </button>
         </div>

@@ -15,9 +15,9 @@ export function Timeline() {
                 aria-hidden="true"
                 className="absolute left-0 top-1.5 h-[11px] w-[11px] rounded-full border border-accent bg-background md:left-[11rem] md:top-3"
               />
-              <p className="font-mono text-sm tabular-nums text-accent md:pt-2">{years(e)}</p>
+              <p className="font-medium text-sm tabular-nums text-accent md:pt-2">{years(e)}</p>
               <div className="reveal mt-3 md:mt-0 md:pl-14">
-                <h3 className="text-3xl leading-tight md:text-5xl md:leading-[1.05]">{e.title}</h3>
+                <h3 className="text-h-3xl leading-tight md:text-h-5xl md:leading-[1.05]">{e.title}</h3>
                 <p className="mt-3 text-foreground">{e.organisation}</p>
                 <p className="mt-2 max-w-[60ch] text-lg leading-relaxed text-muted">{e.summary}</p>
                 {usable(e.link ? [e.link] : []).map((l) => (

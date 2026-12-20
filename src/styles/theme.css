@@ -1,29 +1,97 @@
-/* Design tokens. Change a value here and it updates everywhere. */
-@theme {
-  --font-sans: 'Geist Variable', system-ui, sans-serif;
-  --font-display: 'Instrument Serif', 'Instrument Serif Fallback', Georgia, serif;
-  /* Code, small labels and the terminal only. */
-  --font-mono: 'Geist Mono Variable', ui-monospace, Menlo, monospace;
-
-  --color-background: #0C0C0B;
-  --color-surface: #151513;
-  --color-raised: #1D1C1A;
-  --color-foreground: #F3EFE6;
-  --color-muted: #A9A498;
-  --color-border: #2E2D29;
-  --color-accent: #C9F24B;
+/* Dark styles: for the dark theme, and for anything inside data-theme="dark". */
+@custom-variant dark {
+  &:where([data-theme='dark'], [data-theme='dark'] *) {
+    @slot;
+  }
+  /* Without JavaScript there is no data-theme, so use the system setting. */
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+      @slot;
+    }
+  }
 }
 
-/* Sized to match Instrument Serif, so headlines don't jump when it arrives. */
+/* Design tokens, with the light theme's values. */
+@theme {
+  --font-sans: 'Inter Variable', 'Inter Fallback', system-ui, sans-serif;
+  --font-display: 'Outfit Variable', 'Outfit Fallback', system-ui, sans-serif;
+  /* Code and the terminal only. */
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, Menlo, monospace;
+
+  --color-background: #F6F7FB;
+  --color-surface: #FFFFFF;
+  --color-raised: #EDEFF7;
+  --color-foreground: #0E1220;
+  --color-muted: #4A5168;
+  --color-border: #DADEEA;
+  --color-accent: #2F4BFF;
+  /* Second accent: for shapes, and for large text. The orange is deeper for text, to reach 3:1. */
+  --color-accent-2: #FF6B2C;
+  --color-accent-2-text: #F25A17;
+
+  /* The two biggest headings are sized for each theme, so their lines break in the same places. */
+  --text-hero: clamp(2.7rem, 6.1vw, 6.2rem);
+  --text-closing: clamp(2.8rem, 8.8vw, 8.1rem);
+  /* Other headings. The scale evens out how wide each theme's heading font is. */
+  --text-project: calc(clamp(2.25rem, 4vw, 3.75rem) * var(--heading-scale));
+  --text-email: calc(clamp(1.9rem, 4vw, 3.25rem) * var(--heading-scale));
+  --text-h-2xl: calc(1.5rem * var(--heading-scale));
+  --text-h-3xl: calc(1.875rem * var(--heading-scale));
+  --text-h-4xl: calc(2.25rem * var(--heading-scale));
+  --text-h-5xl: calc(3rem * var(--heading-scale));
+  --text-h-6xl: calc(3.75rem * var(--heading-scale));
+  /* Large opening paragraphs, in the body font. */
+  --text-lead: clamp(1.375rem, 2.6vw, 2.375rem);
+}
+
+:root {
+  --heading-scale: 0.8;
+  --heading-weight: 600;
+}
+
+/* The dark theme. The terminals set data-theme="dark", so they always use it. */
+:root,
+[data-theme] {
+  @variant dark {
+    color-scheme: dark;
+    --font-display: 'JetBrains Mono Variable', ui-monospace, Menlo, monospace;
+    --heading-scale: 0.7;
+    --heading-weight: 700;
+    --text-hero: clamp(2.1rem, 4.75vw, 4.85rem);
+    --text-closing: clamp(2.4rem, 6.5vw, 5.9rem);
+
+    --color-background: #050814;
+    --color-surface: #0D1326;
+    --color-raised: #141C34;
+    --color-foreground: #E8FFF3;
+    --color-muted: #9FB3C8;
+    --color-border: #202B47;
+    --color-accent: #2BFF88;
+    --color-accent-2: #3DA9FF;
+    --color-accent-2-text: #3DA9FF;
+  }
+}
+
+@utility heading {
+  font-family: var(--font-display);
+  font-weight: var(--heading-weight);
+}
+
+/* Sized to match the web fonts, so text doesn't jump when they arrive. */
 @font-face {
-  font-family: 'Instrument Serif Fallback';
-  src: local('Georgia');
-  size-adjust: 80%;
+  font-family: 'Outfit Fallback';
+  src: local('Arial');
+  size-adjust: 100%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial');
+  size-adjust: 107%;
 }
 
 @layer base {
   html {
-    color-scheme: dark;
+    color-scheme: light;
     /* Keeps headings clear of the sticky nav when jumping to a section. */
     scroll-padding-top: 5rem;
   }
@@ -33,7 +101,7 @@
   }
 
   h1, h2, h3 {
-    @apply font-display font-normal text-balance;
+    @apply heading text-balance;
   }
 
   button {

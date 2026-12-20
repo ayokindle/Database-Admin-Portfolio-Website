@@ -23,9 +23,9 @@ export function Skills() {
               className={`reveal flex flex-col gap-8 rounded-2xl border border-border bg-surface p-6 transition-colors duration-300 hover:border-muted/60 md:p-8 ${size} ${big ? "gridded overflow-hidden" : ""}`}
             >
               <div className="flex items-start justify-between gap-4">
-                <h3 className={big ? "text-4xl leading-none md:text-6xl" : "text-3xl leading-none md:text-4xl"}>
+                <h3 className={big ? "text-h-4xl leading-none md:text-h-6xl" : "text-h-3xl leading-none md:text-h-4xl"}>
                   {group.name}
-                  {group.learning && <em className="text-muted"> (learning)</em>}
+                  {group.learning && <span className="text-muted"> (learning)</span>}
                 </h3>
                 <Icon size={big ? 40 : 26} strokeWidth={1.25} aria-hidden="true" className="shrink-0 text-accent" />
               </div>

@@ -3,9 +3,9 @@ import { projects, statusText, usable, type Project } from "@/content";
 import { ExternalLink, Section, Tags } from "./ui";
 
 function Status({ project }: { project: Project }) {
-  const dot = project.state === "in progress" ? "border border-accent" : project.state === "live" ? "bg-accent" : "bg-muted";
+  const dot = project.state === "in progress" ? "border-2 border-accent-2" : project.state === "live" ? "bg-accent" : "bg-muted";
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 font-mono text-[0.8125rem] text-muted">
+    <span className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-[0.8125rem] text-muted">
       <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-full ${dot}`} />
       {statusText(project).replace(/^./, (c) => c.toUpperCase())}
     </span>
@@ -20,10 +20,10 @@ function TextCover({ project }: { project: Project }) {
       className="gridded @container flex h-full flex-col justify-between gap-4 bg-surface p-[6%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
     >
       <span className="font-mono text-xs text-muted">~/projects/{project.slug}</span>
-      <p className={`font-display leading-[0.98] tracking-tight ${project.tech.length > 3 ? "text-[10cqw]" : "text-[13cqw]"}`}>
+      <p className={`heading leading-[0.98] tracking-tight ${project.tech.length > 3 ? "text-[calc(10cqw*var(--heading-scale))]" : "text-[calc(13cqw*var(--heading-scale))]"}`}>
         {project.tech.map((t, i) => (
           <span key={t}>
-            {i % 2 ? <em className="text-muted">{t}</em> : t}
+            {i % 2 ? <span className="text-muted">{t}</span> : t}
             {i < project.tech.length - 1 && <span className="text-accent"> / </span>}
           </span>
         ))}
@@ -47,7 +47,7 @@ function Preview({ project, href }: { project: Project; href?: string }) {
           width={1440}
           height={900}
           loading="lazy"
-          className="h-full w-full object-cover brightness-90 transition-[scale,filter] duration-700 ease-out group-hover:scale-[1.04] group-hover:brightness-100"
+          className="h-full w-full object-cover dark:brightness-90 transition-[scale,filter] duration-700 ease-out group-hover:scale-[1.04] group-hover:brightness-100"
         />
       ) : (
         <TextCover project={project} />
@@ -80,7 +80,7 @@ function ProjectRow({ project }: { project: Project }) {
       <Preview project={project} href={links[0]?.href} />
       <div className="flex flex-col items-start gap-5">
         <Status project={project} />
-        <h3 className="text-[clamp(2.25rem,4vw,3.75rem)] leading-none tracking-[-0.015em]">
+        <h3 className="text-project leading-none tracking-[-0.015em]">
           {project.title.split(/(\w+-\w+)/).map((part, i) =>
             i % 2 ? (
               <span key={i} className="whitespace-nowrap">
