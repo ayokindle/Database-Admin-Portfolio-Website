@@ -44,10 +44,10 @@ export const site = {
 export const person = {
   name: "Ayo Akindele",
   tagline: "// full-stack · cloud · security · data",
-  credential: "AWS Certified Cloud Practitioner",
+  credential: "AWS Certified Cloud Practitioner (2023–2026)",
   headline: "I build web apps, run them on the cloud and keep them secure.",
   intro:
-    "I'm Ayo, an AWS Certified Cloud Practitioner based in Portsmouth, UK. I build full-stack web apps, work with cloud and security, analyse data, and I'm learning to build AI agents.",
+    "I'm Ayo, based in Portsmouth, UK. I build full-stack web apps, work with cloud and security, analyse data, and I'm learning to build AI agents.",
   availability: "Open to graduate, junior and part-time roles",
   location: "Portsmouth, UK",
   photo: { src: "/ayo.jpg", alt: "Portrait of Ayo Akindele" },
@@ -70,7 +70,7 @@ export const skillGroups: SkillGroup[] = [
   {
     name: "Cloud & security",
     skills: [
-      "AWS (Cloud Practitioner)",
+      "AWS (Cloud Practitioner, 2023–2026)",
       "Azure",
       "Google Cloud",
       "NIST CSF 2.0",
