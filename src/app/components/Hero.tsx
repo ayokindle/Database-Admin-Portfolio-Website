@@ -2,7 +2,6 @@ import type { CSSProperties } from "react";
 import { person } from "@/content";
 import { HeroTerminal } from "./HeroTerminal";
 import { magnetic } from "./magnetic";
-import { StatusBar } from "./StatusBar";
 
 const delay = (seconds: number) => ({ "--delay": `${seconds}s` }) as CSSProperties;
 
@@ -12,7 +11,6 @@ const button =
 export function Hero() {
   return (
     <section aria-labelledby="headline" className="gridded">
-      <StatusBar />
       <div className="mx-auto grid max-w-[84rem] gap-14 px-5 pb-20 pt-12 sm:px-8 md:pt-20 lg:min-h-[calc(100svh-7rem)] lg:grid-cols-[1.45fr_1fr] lg:items-center lg:gap-16 lg:py-16">
         <div>
           <h1

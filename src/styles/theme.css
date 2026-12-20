@@ -108,8 +108,8 @@
 @layer base {
   html {
     color-scheme: light;
-    /* Keeps headings clear of the sticky nav when jumping to a section. */
-    scroll-padding-top: 5rem;
+    /* Keeps headings clear of the sticky header when jumping to a section. */
+    scroll-padding-top: 6rem;
   }
 
   body {
