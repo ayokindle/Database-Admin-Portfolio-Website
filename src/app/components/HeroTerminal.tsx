@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { experience, person, projects } from "@/content";
+import { person, projects } from "@/content";
 import { runInPlayground } from "../terminal/bus";
 import { keycap, WindowBar } from "./ui";
 
@@ -25,8 +25,6 @@ function Line({ children, at }: { children: ReactNode; at: number }) {
   );
 }
 
-const study = experience.find((e) => e.kind === "education");
-
 /** Types itself out with CSS alone, so the text is in the HTML from the start. */
 export function HeroTerminal() {
   return (
@@ -35,13 +33,9 @@ export function HeroTerminal() {
       <div className="space-y-1.5 p-5 font-mono text-sm leading-relaxed sm:p-6">
         <Typed at={0.9}>whoami</Typed>
         <Line at={1.6}>{person.name}</Line>
-        {study && (
-          <Line at={1.75}>
-            <span className="text-muted">
-              {study.title}, {study.organisation}
-            </span>
-          </Line>
-        )}
+        <Line at={1.75}>
+          <span className="text-muted">{person.credential}</span>
+        </Line>
         <Line at={1.9}>
           <span className="text-muted">{person.tagline.replace(/^\/\/\s*/, "")}</span>
         </Line>

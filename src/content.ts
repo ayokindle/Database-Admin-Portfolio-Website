@@ -38,15 +38,16 @@ export type Experience = {
 export const site = {
   title: "Ayo Akindele: Full-stack, Cloud & Security",
   description:
-    "Portfolio of Ayo Akindele, an MSc Information Systems student in Portsmouth, UK, who builds full-stack web apps and works with cloud, security and data.",
+    "Portfolio of Ayo Akindele in Portsmouth, UK, who builds full-stack web apps and works with cloud, security and data.",
 };
 
 export const person = {
   name: "Ayo Akindele",
   tagline: "// full-stack · cloud · security · data",
+  credential: "AWS Certified Cloud Practitioner",
   headline: "I build web apps, run them on the cloud and keep them secure.",
   intro:
-    "I'm Ayo, an MSc Information Systems student at the University of Portsmouth. I build full-stack web apps, work with cloud and security, analyse data, and I'm learning to build AI agents.",
+    "I'm Ayo, an AWS Certified Cloud Practitioner based in Portsmouth, UK. I build full-stack web apps, work with cloud and security, analyse data, and I'm learning to build AI agents.",
   availability: "Open to graduate, junior and part-time roles",
   location: "Portsmouth, UK",
   photo: { src: "/ayo.jpg", alt: "Portrait of Ayo Akindele" },
@@ -55,8 +56,8 @@ export const person = {
 
 export const about = {
   paragraphs: [
-    "I'm studying for an MSc in Information Systems (2026–2027). My dissertation looks at how well the security tools built into AWS, Azure and Google Cloud help small and medium-sized businesses meet NIST CSF 2.0 and ISO/IEC 27001:2022.",
-    "I'm an AWS Certified Cloud Practitioner and completed a cloud apprenticeship at ALX Africa in 2023.",
+    "My projects range from an inventory system and a restaurant booking app to database design and Tableau dashboards. I'm also researching how well the security tools built into AWS, Azure and Google Cloud help small and medium-sized businesses meet NIST CSF 2.0 and ISO/IEC 27001:2022.",
+    "I completed a cloud apprenticeship at ALX Africa in 2023, focused on AWS, and I'm now learning to build AI agents. The one I'm working on will check AWS accounts against security standards.",
     "Before moving into tech I spent more than 10 years in brand, marketing and communications, including at Huawei and HONOR. It taught me to explain technical work clearly to people who aren't technical.",
   ],
 };
@@ -129,10 +130,10 @@ const allProjects: Project[] = [
     slug: "cloud-compliance",
     title: "Cloud security compliance for SMEs",
     state: "in progress",
-    note: "MSc dissertation",
+    note: "research",
     tech: ["AWS", "Azure", "Google Cloud", "NIST CSF 2.0", "ISO 27001"],
     summary:
-      "My dissertation assesses the native security tools on AWS, Azure and Google Cloud, and how far they help small and medium-sized businesses comply with NIST CSF 2.0 and ISO/IEC 27001:2022.",
+      "I'm assessing the native security tools on AWS, Azure and Google Cloud, and how far they help small and medium-sized businesses comply with NIST CSF 2.0 and ISO/IEC 27001:2022.",
     links: [],
   },
   {
@@ -142,7 +143,7 @@ const allProjects: Project[] = [
     note: "learning",
     tech: ["Python", "AWS", "AI agent with tool use"],
     summary:
-      "An AI agent that reads an AWS account's security settings, checks them against the NIST CSF 2.0 and ISO 27001 controls from my dissertation, and explains the gaps and fixes in plain English.",
+      "An AI agent that reads an AWS account's security settings, checks them against the NIST CSF 2.0 and ISO 27001 controls from my compliance research, and explains the gaps and fixes in plain English.",
     links: [],
   },
   {
@@ -170,14 +171,6 @@ export const projects = allProjects.filter((p) => !p.hidden);
 
 /** Newest first. */
 export const experience: Experience[] = [
-  {
-    title: "MSc Information Systems",
-    organisation: "University of Portsmouth",
-    start: 2026,
-    end: 2027,
-    kind: "education",
-    summary: "Dissertation on cloud security tools and compliance for small and medium-sized businesses.",
-  },
   {
     title: "Brand Manager",
     organisation: "HONOR",
