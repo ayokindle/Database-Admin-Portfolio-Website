@@ -12,7 +12,7 @@ export function Cmd({ children, run }: { children: string; run: Run }) {
     <button
       type="button"
       onClick={() => run(children)}
-      className="py-0.5 text-left text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
+      className="py-0.5 text-left text-highlight underline decoration-highlight/40 underline-offset-4 hover:decoration-highlight"
     >
       {children}
     </button>
@@ -50,7 +50,7 @@ export function Help({ run }: { run: Run }) {
 function ProjectCard({ project }: { project: Project }) {
   const links = usable(project.links);
   return (
-    <div className="max-w-[72ch] space-y-2 border-l-2 border-accent pl-4">
+    <div className="max-w-[72ch] space-y-2 border-l-2 border-highlight pl-4">
       <p className="font-semibold">{project.title}</p>
       <p className="text-muted">{statusText(project)}</p>
       <p>{project.summary}</p>
@@ -145,7 +145,7 @@ export function runCommand(input: string, run: Run): ReactNode {
       return (
         <p>
           Downloading my CV. If nothing happens,{" "}
-          <a href={person.cv.href} download className="text-accent underline underline-offset-4">
+          <a href={person.cv.href} download className="text-highlight underline underline-offset-4">
             download it here
           </a>
           .
@@ -155,7 +155,7 @@ export function runCommand(input: string, run: Run): ReactNode {
       return (
         <div>
           <p>
-            <a href={`mailto:${contact.email}`} className="text-accent underline underline-offset-4">
+            <a href={`mailto:${contact.email}`} className="text-highlight underline underline-offset-4">
               {contact.email}
             </a>
           </p>
@@ -218,7 +218,7 @@ function ResultTable({ result }: { result: ResultSet }) {
             <thead>
               <tr>
                 {result.columns.map((c, i) => (
-                  <th key={i} scope="col" className="border-b border-border py-1.5 pr-6 font-semibold text-accent">
+                  <th key={i} scope="col" className="border-b border-border py-1.5 pr-6 font-semibold text-highlight">
                     {c}
                   </th>
                 ))}

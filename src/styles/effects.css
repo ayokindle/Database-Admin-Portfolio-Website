@@ -29,7 +29,7 @@ body::before {
 
 /* Underline that draws in from the left. */
 .draw {
-  background: linear-gradient(var(--color-accent), var(--color-accent)) 0 100% / 0 1px no-repeat;
+  background: linear-gradient(var(--color-highlight), var(--color-highlight)) 0 100% / 0 1px no-repeat;
   transition: background-size 0.35s ease, color 0.2s ease;
 }
 .draw:hover,
@@ -40,13 +40,12 @@ body::before {
 /* The same, for links that also need an underline at rest. */
 .draw-link {
   background:
-    linear-gradient(var(--color-accent), var(--color-accent)) 0 100% / 0 1px no-repeat,
+    linear-gradient(var(--color-highlight), var(--color-highlight)) 0 100% / 0 1px no-repeat,
     linear-gradient(var(--color-muted), var(--color-muted)) 0 100% / 100% 1px no-repeat;
   transition: background-size 0.35s ease, color 0.2s ease;
 }
 .draw-link:hover,
 .draw-link:focus-visible {
-  color: var(--color-accent);
   background-size: 100% 1px, 100% 1px;
 }
 

@@ -25,7 +25,7 @@ export function Contact() {
                 href={l.href}
                 target="_blank"
                 rel="noreferrer"
-                className="group flex items-center justify-between py-5 heading text-h-3xl transition-[color,padding] duration-300 hover:pl-3 hover:text-accent md:text-h-4xl"
+                className="group flex items-center justify-between py-5 heading text-h-3xl transition-[padding] duration-300 hover:pl-3 md:text-h-4xl"
               >
                 {l.label}
                 <span className="sr-only"> (opens in a new tab)</span>
@@ -33,7 +33,7 @@ export function Contact() {
                   size={28}
                   strokeWidth={1.25}
                   aria-hidden="true"
-                  className="text-muted transition-[color,translate] duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent"
+                  className="text-muted transition-[color,translate] duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-highlight"
                 />
               </a>
             </li>

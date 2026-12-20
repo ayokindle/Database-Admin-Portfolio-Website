@@ -10,7 +10,7 @@ export function ThemeToggle() {
       aria-label="Dark theme"
       aria-pressed={theme === "dark"}
       title={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-      className="rounded-md border border-border p-2.5 hover:border-accent hover:text-accent"
+      className="rounded-md border border-border p-2.5 transition-colors hover:border-highlight"
     >
       {/* Chosen in CSS, so the right icon shows before the page's JavaScript runs. */}
       <Sun size={20} aria-hidden="true" className="hidden dark:block" />

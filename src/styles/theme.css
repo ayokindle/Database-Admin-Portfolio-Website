@@ -1,4 +1,4 @@
-/* Dark styles: for the dark theme, and for anything inside data-theme="dark". */
+/* Styles for the dark theme. */
 @custom-variant dark {
   &:where([data-theme='dark'], [data-theme='dark'] *) {
     @slot;
@@ -25,9 +25,8 @@
   --color-muted: #4A5168;
   --color-border: #DADEEA;
   --color-accent: #2F4BFF;
-  /* Second accent: for shapes, and for large text. The orange is deeper for text, to reach 3:1. */
-  --color-accent-2: #FF6B2C;
-  --color-accent-2-text: #F25A17;
+  /* Small details only: tags, dots and hover states. Too pale for text on the light background. */
+  --color-highlight: #FF6B2C;
 
   /* The two biggest headings are sized for each theme, so their lines break in the same places. */
   --text-hero: clamp(2.7rem, 6.1vw, 6.2rem);
@@ -49,9 +48,22 @@
   --heading-weight: 600;
 }
 
-/* The dark theme. The terminals set data-theme="dark", so they always use it. */
+/* The terminals: a dark window in both themes. These are its colours in the light theme. */
+.terminal {
+  color-scheme: dark;
+  --color-background: #0E1220;
+  --color-surface: #0E1220;
+  --color-raised: #171C2E;
+  --color-foreground: #E6E9F5;
+  --color-muted: #A3ABC4;
+  --color-border: #2B324A;
+  --color-accent: #8DA2FF;
+  --color-highlight: #FF8A4C;
+}
+
+/* The dark theme, terminals included. */
 :root,
-[data-theme] {
+.terminal {
   @variant dark {
     color-scheme: dark;
     --font-display: 'JetBrains Mono Variable', ui-monospace, Menlo, monospace;
@@ -67,8 +79,12 @@
     --color-muted: #9FB3C8;
     --color-border: #202B47;
     --color-accent: #2BFF88;
-    --color-accent-2: #3DA9FF;
-    --color-accent-2-text: #3DA9FF;
+    --color-highlight: #3DA9FF;
+  }
+}
+.terminal {
+  @variant dark {
+    --color-highlight: var(--color-accent);
   }
 }
 

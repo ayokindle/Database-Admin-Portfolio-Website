@@ -4,9 +4,6 @@ import { HeroTerminal } from "./HeroTerminal";
 import { magnetic } from "./magnetic";
 import { StatusBar } from "./StatusBar";
 
-/** Words in the headline to colour. */
-const COLOURED: Record<string, string> = { cloud: "text-accent", secure: "text-accent-2-text" };
-
 const delay = (seconds: number) => ({ "--delay": `${seconds}s` }) as CSSProperties;
 
 const button =
@@ -26,7 +23,7 @@ export function Hero() {
               .split(/\b(cloud|secure)\b/)
               .map((part, i) =>
                 i % 2 ? (
-                  <span key={i} className={COLOURED[part]}>
+                  <span key={i} className="text-accent">
                     {part}
                   </span>
                 ) : (
@@ -48,7 +45,7 @@ export function Hero() {
               href={person.cv.href}
               download
               {...magnetic}
-              className={`${button} border border-muted/50 hover:border-accent hover:text-accent`}
+              className={`${button} border border-muted/50 hover:border-highlight`}
             >
               {person.cv.label}
             </a>

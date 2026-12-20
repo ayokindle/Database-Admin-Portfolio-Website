@@ -3,7 +3,7 @@ import { projects, statusText, usable, type Project } from "@/content";
 import { ExternalLink, Section, Tags } from "./ui";
 
 function Status({ project }: { project: Project }) {
-  const dot = project.state === "in progress" ? "border-2 border-accent-2" : project.state === "live" ? "bg-accent" : "bg-muted";
+  const dot = project.state === "in progress" ? "border-2 border-highlight" : project.state === "live" ? "bg-accent" : "bg-muted";
   return (
     <span className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-[0.8125rem] text-muted">
       <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-full ${dot}`} />

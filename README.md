@@ -22,7 +22,7 @@ All text, projects, skills, experience and links are in [`src/content.ts`](src/c
 - Replace `public/Ayo-Akindele-CV.pdf` and `public/ayo.jpg` to update the CV and photo, keeping the same file names.
 - Project previews are in `public/projects`, in two widths (`<name>-800.webp` and `<name>-1440.webp`, 16:10). A project without an `image` gets a text cover.
 - `public/og.png` is the link preview image (1200×630). It has the headline in it, so replace it if the headline changes.
-- Colours and fonts for the light and dark themes are in `src/styles/theme.css`. The terminals always use the dark one. Motion and texture are in `src/styles/effects.css`.
+- Colours and fonts for the light and dark themes are in `src/styles/theme.css`. The terminals are dark in both, with their own colours in the light theme. Motion and texture are in `src/styles/effects.css`.
 
 ## How it works
 

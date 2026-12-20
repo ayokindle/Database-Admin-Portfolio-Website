@@ -39,7 +39,7 @@ export function Tags({ items, label }: { items: string[]; label: string }) {
   return (
     <ul aria-label={label} className="flex flex-wrap gap-2">
       {items.map((item) => (
-        <li key={item} className="rounded border border-border px-2.5 py-1 text-[0.8125rem] text-muted">
+        <li key={item} className="rounded border border-highlight/45 bg-highlight/8 px-2.5 py-1 text-[0.8125rem] text-muted">
           {item}
         </li>
       ))}
@@ -71,4 +71,4 @@ export function WindowBar() {
 
 /** Makes a command look like a key on a keyboard. */
 export const keycap =
-  "rounded-md border border-b-[3px] border-border bg-raised px-3 py-1.5 font-mono text-[0.8125rem] transition-[color,border-color,translate] hover:border-accent hover:text-accent active:translate-y-0.5";
+  "rounded-md border border-b-[3px] border-border bg-raised px-3 py-1.5 font-mono text-[0.8125rem] transition-[color,border-color,translate] hover:border-highlight hover:text-highlight active:translate-y-0.5";

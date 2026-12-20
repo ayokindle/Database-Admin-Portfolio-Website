@@ -30,10 +30,7 @@ const study = experience.find((e) => e.kind === "education");
 /** Types itself out with CSS alone, so the text is in the HTML from the start. */
 export function HeroTerminal() {
   return (
-    <div
-      data-theme="dark"
-      className="overflow-hidden rounded-xl border border-border bg-surface text-foreground shadow-[0_2rem_5rem_-1.5rem_rgb(5_8_20/0.6)]"
-    >
+    <div className="terminal overflow-hidden rounded-xl border border-border bg-surface text-foreground shadow-[0_2rem_5rem_-1.5rem_rgb(5_8_20/0.6)]">
       <WindowBar />
       <div className="space-y-1.5 p-5 font-mono text-sm leading-relaxed sm:p-6">
         <Typed at={0.9}>whoami</Typed>
