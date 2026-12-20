@@ -3,24 +3,33 @@ import { ExternalLink, Section } from "./ui";
 
 export function Timeline() {
   return (
-    <Section id="experience" title="Experience">
-      <ol className="divide-y divide-border">
-        {experience.map((e) => (
-          <li key={e.title} className="grid gap-1 py-6 first:pt-0 last:pb-0 md:grid-cols-[180px_1fr] md:gap-8">
-            <p className="font-medium tabular-nums text-accent">{years(e)}</p>
-            <div>
-              <h3 className="text-xl font-semibold">{e.title}</h3>
-              <p className="mt-0.5 text-muted">{e.organisation}</p>
-              <p className="mt-3 max-w-[62ch] leading-relaxed">{e.summary}</p>
-              {usable(e.link ? [e.link] : []).map((l) => (
-                <p key={l.href} className="mt-2">
-                  <ExternalLink href={l.href}>{l.label}</ExternalLink>
-                </p>
-              ))}
-            </div>
-          </li>
-        ))}
-      </ol>
+    <Section id="experience" number="05" title="Experience">
+      <div className="timeline relative">
+        <div aria-hidden="true" className="absolute inset-y-2 left-[4.5px] w-[2px] bg-border md:left-[calc(11rem+4.5px)]">
+          <div className="timeline-fill h-full w-full bg-accent" />
+        </div>
+        <ol className="space-y-14 md:space-y-20">
+          {experience.map((e) => (
+            <li key={e.title} className="relative pl-9 md:grid md:grid-cols-[11rem_1fr] md:pl-0">
+              <span
+                aria-hidden="true"
+                className="absolute left-0 top-1.5 h-[11px] w-[11px] rounded-full border border-accent bg-background md:left-[11rem] md:top-3"
+              />
+              <p className="font-mono text-sm tabular-nums text-accent md:pt-2">{years(e)}</p>
+              <div className="reveal mt-3 md:mt-0 md:pl-14">
+                <h3 className="text-3xl leading-tight md:text-5xl md:leading-[1.05]">{e.title}</h3>
+                <p className="mt-3 text-foreground">{e.organisation}</p>
+                <p className="mt-2 max-w-[60ch] text-lg leading-relaxed text-muted">{e.summary}</p>
+                {usable(e.link ? [e.link] : []).map((l) => (
+                  <p key={l.href} className="mt-4">
+                    <ExternalLink href={l.href}>{l.label}</ExternalLink>
+                  </p>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
     </Section>
   );
 }

@@ -18,9 +18,11 @@ npm run build      # production files in dist/
 All text, projects, skills, experience and links are in [`src/content.ts`](src/content.ts). The page, the terminal and the SQL tables all read from it.
 
 - To hide a link's button, leave out its `href`.
+- To hide a project everywhere, give it `hidden: true`. Remove that line to show it again.
 - Replace `public/Ayo-Akindele-CV.pdf` and `public/ayo.jpg` to update the CV and photo, keeping the same file names.
+- Project previews are in `public/projects`, in two widths (`<name>-800.webp` and `<name>-1440.webp`, 16:10). A project without an `image` gets a text cover.
 - `public/og.png` is the link preview image (1200×630). It has the headline in it, so replace it if the headline changes.
-- Colours and fonts are in `src/styles/theme.css`.
+- Colours and fonts are in `src/styles/theme.css`. Motion and texture are in `src/styles/effects.css`.
 
 ## How it works
 

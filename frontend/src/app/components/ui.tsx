@@ -1,25 +1,35 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
+
+/** Position in a group, so its items slide in one after another. */
+export const stagger = (i: number) => ({ "--i": i }) as CSSProperties;
 
 export function Section({
   id,
+  number,
   title,
-  intro,
+  className = "",
   children,
 }: {
   id: string;
+  number: string;
   title: string;
-  intro?: string;
+  className?: string;
   children: ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="border-t border-border py-16 md:py-24">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <h2 id={`${id}-title`} className="text-3xl font-semibold tracking-tight md:text-4xl">
-          {title}
+    <section id={id} aria-labelledby={`${id}-title`} className={`py-20 md:py-32 ${className}`}>
+      <div className="mx-auto max-w-[84rem] px-5 sm:px-8">
+        <h2
+          id={`${id}-title`}
+          className="mb-12 flex items-center gap-5 font-mono text-sm text-foreground md:mb-20"
+        >
+          <span>
+            <span className="text-accent">{number}</span> <span className="text-muted">/</span> {title}
+          </span>
+          <span aria-hidden="true" className="h-px flex-1 bg-border" />
         </h2>
-        {intro && <p className="mt-4 max-w-[62ch] leading-relaxed text-muted">{intro}</p>}
-        <div className="mt-10">{children}</div>
+        {children}
       </div>
     </section>
   );
@@ -29,7 +39,7 @@ export function Tags({ items, label }: { items: string[]; label: string }) {
   return (
     <ul aria-label={label} className="flex flex-wrap gap-2">
       {items.map((item) => (
-        <li key={item} className="rounded-md bg-raised px-2.5 py-1 text-sm text-foreground">
+        <li key={item} className="rounded border border-border px-2.5 py-1 font-mono text-[0.8125rem] text-muted">
           {item}
         </li>
       ))}
@@ -39,21 +49,26 @@ export function Tags({ items, label }: { items: string[]; label: string }) {
 
 export function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      className="inline-flex items-center gap-1 py-1 font-medium text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
-    >
+    <a href={href} target="_blank" rel="noreferrer" className="draw-link inline-flex items-center gap-1 py-1">
       {children}
-      <ArrowUpRight size={16} aria-hidden="true" />
+      <ArrowUpRight size={16} aria-hidden="true" className="text-accent" />
       <span className="sr-only"> (opens in a new tab)</span>
     </a>
   );
 }
 
-export const primaryButton =
-  "inline-flex items-center justify-center rounded-lg bg-accent px-5 py-3 font-semibold text-background transition-colors hover:bg-foreground";
+/** The top of a terminal window. */
+export function WindowBar() {
+  return (
+    <div aria-hidden="true" className="flex items-center gap-2 border-b border-border bg-raised px-4 py-3">
+      <span className="h-3 w-3 rounded-full bg-[#FF5F57]" />
+      <span className="h-3 w-3 rounded-full bg-[#FEBC2E]" />
+      <span className="h-3 w-3 rounded-full bg-[#28C840]" />
+      <span className="ml-3 font-mono text-xs text-muted">ayo@portfolio: ~</span>
+    </div>
+  );
+}
 
-export const secondaryButton =
-  "inline-flex items-center justify-center rounded-lg border border-border px-5 py-3 font-semibold transition-colors hover:border-accent hover:text-accent";
+/** Makes a command look like a key on a keyboard. */
+export const keycap =
+  "rounded-md border border-b-[3px] border-border bg-raised px-3 py-1.5 font-mono text-[0.8125rem] transition-[color,border-color,translate] hover:border-accent hover:text-accent active:translate-y-0.5";

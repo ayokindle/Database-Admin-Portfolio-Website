@@ -1,17 +1,24 @@
 /* Design tokens. Change a value here and it updates everywhere. */
 @theme {
-  --font-sans: 'Inter Variable', system-ui, sans-serif;
-  --font-display: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
-  /* Code and the terminal only. */
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, Menlo, monospace;
+  --font-sans: 'Geist Variable', system-ui, sans-serif;
+  --font-display: 'Instrument Serif', 'Instrument Serif Fallback', Georgia, serif;
+  /* Code, small labels and the terminal only. */
+  --font-mono: 'Geist Mono Variable', ui-monospace, Menlo, monospace;
 
-  --color-background: #0B1220;
-  --color-surface: #121B2E;
-  --color-raised: #17223A;
-  --color-foreground: #E8EDF5;
-  --color-muted: #A3B1C9;
-  --color-border: #2A3B59;
-  --color-accent: #5EEAD4;
+  --color-background: #0C0C0B;
+  --color-surface: #151513;
+  --color-raised: #1D1C1A;
+  --color-foreground: #F3EFE6;
+  --color-muted: #A9A498;
+  --color-border: #2E2D29;
+  --color-accent: #C9F24B;
+}
+
+/* Sized to match Instrument Serif, so headlines don't jump when it arrives. */
+@font-face {
+  font-family: 'Instrument Serif Fallback';
+  src: local('Georgia');
+  size-adjust: 80%;
 }
 
 @layer base {
@@ -26,7 +33,7 @@
   }
 
   h1, h2, h3 {
-    @apply font-display text-balance;
+    @apply font-display font-normal text-balance;
   }
 
   button {

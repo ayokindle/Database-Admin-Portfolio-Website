@@ -16,18 +16,18 @@ export function Nav() {
 
   return (
     <header
-      className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm"
+      className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md"
       onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
     >
-      <nav aria-label="Main" className="mx-auto max-w-6xl px-5 sm:px-8">
+      <nav aria-label="Main" className="mx-auto max-w-[84rem] px-5 sm:px-8">
         <div className="flex h-16 items-center justify-between">
-          <a href="#main" className="font-display text-lg font-semibold">
+          <a href="#main" className="font-display text-2xl">
             {person.name}
           </a>
           <ul className="hidden gap-7 md:flex">
             {NAV.map((n) => (
               <li key={n.href}>
-                <a href={n.href} className="py-2 text-muted transition-colors hover:text-accent">
+                <a href={n.href} className="draw py-1 text-[0.95rem] text-muted transition-colors hover:text-foreground">
                   {n.label}
                 </a>
               </li>
@@ -47,7 +47,7 @@ export function Nav() {
         <ul id="mobile-menu" hidden={!open} className="pb-4 md:hidden">
           {NAV.map((n) => (
             <li key={n.href}>
-              <a href={n.href} onClick={() => setOpen(false)} className="block py-3 text-lg">
+              <a href={n.href} onClick={() => setOpen(false)} className="block py-2 font-display text-3xl">
                 {n.label}
               </a>
             </li>

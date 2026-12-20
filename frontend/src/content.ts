@@ -15,6 +15,10 @@ export type Project = {
   tech: string[];
   summary: string;
   links: Link[];
+  /** Preview in public/projects, saved as <name>-800.webp and <name>-1440.webp. Without one, a text cover is drawn. */
+  image?: { name: string; alt: string };
+  /** Set to true to leave the project out of the page, the terminal and the SQL tables. */
+  hidden?: boolean;
 };
 
 export type SkillGroup = { name: string; learning?: boolean; skills: string[] };
@@ -77,7 +81,7 @@ export const skillGroups: SkillGroup[] = [
   { name: "UX", skills: ["User research", "Personas", "Prototyping", "Heuristic evaluation"] },
 ];
 
-export const projects: Project[] = [
+const allProjects: Project[] = [
   {
     slug: "stockflow",
     title: "StockFlow",
@@ -89,6 +93,7 @@ export const projects: Project[] = [
       { label: "Live app", href: "https://stockflows.top" },
       { label: "Demo & code", href: "https://github.com/ayokindle/stockflow-demo" },
     ],
+    image: { name: "stockflow", alt: "StockFlow dashboard showing stock value, categories and warehouses" },
   },
   {
     slug: "chi-oma",
@@ -101,6 +106,7 @@ export const projects: Project[] = [
       { label: "Source", href: "https://github.com/ayokindle/chi-oma-restaurant-fullstack" },
       { label: "Static site", href: "https://chi-oma-restaurant.vercel.app/" },
     ],
+    image: { name: "chi-oma", alt: "Chi & Oma home page with a table of Nigerian dishes" },
   },
   {
     slug: "data-viz",
@@ -112,6 +118,7 @@ export const projects: Project[] = [
     links: [
       { label: "Tableau Public", href: "https://public.tableau.com/app/profile/ayo.akindele8699/vizzes" },
     ],
+    image: { name: "tableau", alt: "Published visualisations on Ayo's Tableau Public profile" },
   },
   {
     slug: "cloud-compliance",
@@ -144,6 +151,7 @@ export const projects: Project[] = [
   },
   {
     slug: "exhibition-app",
+    hidden: true,
     title: "Show Exhibition App: UX design",
     state: "complete",
     tech: ["Personas", "Task analysis", "Prototyping", "Heuristic evaluation"],
@@ -151,6 +159,9 @@ export const projects: Project[] = [
     links: [],
   },
 ];
+
+/** The projects visitors can see. */
+export const projects = allProjects.filter((p) => !p.hidden);
 
 /** Newest first. */
 export const experience: Experience[] = [
@@ -198,6 +209,7 @@ export const experience: Experience[] = [
 ];
 
 export const contact = {
+  closing: "Let's build something.",
   intro: "Hiring, or want to talk about a project? Send me an email or find me on the links below.",
   email: "akindele.ayo@yahoo.com",
   links: [

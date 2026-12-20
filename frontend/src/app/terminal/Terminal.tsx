@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { keycap, WindowBar } from "../components/ui";
 import { person, playground, projects } from "@/content";
 import { onPlaygroundRun } from "./bus";
 import { Help, QueryOutput, runCommand, SqlHelp, TableList } from "./commands";
@@ -159,7 +160,8 @@ export function Terminal() {
         ];
 
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-surface">
+    <div className="overflow-hidden rounded-xl border border-accent/30 bg-surface shadow-[0_0_6rem_-1rem_rgb(201_242_75/0.22)]">
+      <WindowBar />
       <div
         ref={log}
         role="log"
@@ -229,7 +231,7 @@ export function Terminal() {
             key={c.command}
             type="button"
             onClick={() => run(c.command)}
-            className="rounded-md border border-border px-3 py-2 font-mono text-sm transition-colors hover:border-accent hover:text-accent"
+            className={keycap}
           >
             {c.label}
           </button>
