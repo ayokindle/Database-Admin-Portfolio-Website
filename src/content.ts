@@ -68,8 +68,6 @@ export const skillGroups: SkillGroup[] = [
     name: "Cloud & security",
     skills: [
       "AWS (Cloud Practitioner)",
-      "Lambda",
-      "Storage Gateway",
       "Azure",
       "Google Cloud",
       "NIST CSF 2.0",
