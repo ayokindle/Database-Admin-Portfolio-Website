@@ -32,4 +32,4 @@ All text, projects, skills, experience and links are in [`src/content.ts`](src/c
 
 ## Deploy
 
-Deployed on Vercel with `frontend` as the root directory. The link preview uses the project's main Vercel domain. Set the `SITE_URL` environment variable, such as `https://example.com`, to override it.
+Deployed on Vercel from the root of this repo. The link preview uses the project's main Vercel domain. Set the `SITE_URL` environment variable, such as `https://example.com`, to override it.
