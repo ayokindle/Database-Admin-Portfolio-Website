@@ -58,7 +58,7 @@ export const about = {
   paragraphs: [
     "My projects range from an inventory system and a restaurant booking app to database design and Tableau dashboards. I'm also researching how well the security tools built into AWS, Azure and Google Cloud help small and medium-sized businesses meet NIST CSF 2.0 and ISO/IEC 27001:2022.",
     "I completed a cloud apprenticeship at ALX Africa in 2023, focused on AWS, and I'm now learning to build AI agents. The one I'm working on will check AWS accounts against security standards.",
-    "Before moving into tech I spent more than 10 years in brand, marketing and communications, including at Huawei and HONOR. It taught me to explain technical work clearly to people who aren't technical.",
+    "Before moving into tech I spent more than 10 years in brand, marketing and communications for global consumer-technology brands. It taught me to explain technical work clearly to people who aren't technical.",
   ],
 };
 
